@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapsalon Lok | Knippen en kleuren</title>
+<meta name="description" content="Voorbeeldsite van een kapsalon: prijzen, openingstijden en een afspraak maken via WhatsApp.">
+<!-- Alleen voor de demo: weghalen bij een echte klant -->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Per klant aanpassen: deze kleuren en lettertypen */
+:root {
+  --bg: #dce8ea;
+  --panel: #f6fafa;
+  --ink: #2e1526;
+  --soft: #64495a;
+  --hair: #a5481c;
+  --accent: #f2b632;
+  --display: "Anybody", "Arial Black", sans-serif;
+  --body: "Instrument Sans", "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 var(--body); }
+h1, h2, h3, p, ul, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--display); font-stretch: 125%; font-weight: 750; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); }
+h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.btn { display: inline-block; border: 0; cursor: pointer; background: var(--ink); color: #fff; font: 600 1.0625rem/1.2 var(--body); padding: 1rem 1.5rem; border-radius: 999px; text-decoration: none; }
+.btn:hover { background: #4b2540; }
+
+/* Kop met haar */
+.hero { position: relative; min-height: min(780px, 100svh); display: flex; flex-direction: column; overflow: hidden; }
+#hair { position: absolute; top: 0; right: 0; width: 54%; height: 100%; cursor: crosshair; touch-action: pan-y; }
+.top { position: relative; pointer-events: none; padding-block: 1.5rem; }
+.top a { pointer-events: auto; text-decoration: none; }
+.brand { font: 800 1.375rem var(--display); font-stretch: 140%; }
+.intro { position: relative; pointer-events: none; margin-block: auto; padding-block: 2rem 3rem; }
+.intro > div { width: 44%; display: grid; gap: 1.5rem; justify-items: start; }
+.intro .btn, .length { pointer-events: auto; }
+.intro p { max-width: 36ch; font-size: 1.1875rem; }
+.length { display: grid; gap: .5rem; width: min(100%, 17rem); font-size: .9688rem; color: var(--soft); }
+input[type=range] { width: 100%; accent-color: var(--hair); height: 1.75rem; margin: 0; cursor: pointer; }
+
+/* Prijzen */
+.prices { background: var(--panel); padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.pricegrid { display: grid; grid-template-columns: 1fr 20rem; gap: 2rem 5rem; align-items: start; }
+.pricegrid header { grid-column: 1 / -1; display: grid; gap: .75rem; }
+.group + .group { margin-top: 2.25rem; }
+.group h3 { font-size: 1.1875rem; margin-bottom: .25rem; }
+.row { display: grid; grid-template-columns: 1.5rem 1fr auto; gap: .25rem 1rem; align-items: center; padding: .8rem .75rem; margin-inline: -.75rem; border-radius: 10px; cursor: pointer; }
+.row:hover { background: #e6f0f1; }
+.row:has(:checked) { background: var(--accent); }
+.row input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--ink); }
+.row small { color: var(--soft); font-size: .9375rem; }
+.row:has(:checked) small { color: var(--ink); }
+.row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ticket { position: sticky; top: 1.5rem; background: var(--ink); color: #fff; padding: 1.75rem; border-radius: 4px 4px 28px 28px; display: grid; gap: 1.25rem; }
+.ticket p { color: #e3d4de; }
+.total { font: 750 2.75rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.ticket .btn { background: var(--accent); color: var(--ink); text-align: center; }
+.ticket .btn:hover { background: #ffc94f; }
+.ticket :focus-visible { outline-color: #fff; }
+
+/* Kapsels */
+.looks { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.looks ul { list-style: none; padding: 0; margin-top: 2.5rem; display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.25rem; align-items: end; }
+.looks li svg { display: block; width: 100%; height: 22rem; }
+.looks li:first-child svg { height: 27rem; }
+.looks p { margin-top: .75rem; }
+
+/* Praktisch */
+.visit { background: var(--hair); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.visit .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+.visit :focus-visible { outline-color: #fff; }
+.visit .left { display: grid; gap: 1.5rem; align-content: start; justify-items: start; }
+.hours { display: grid; }
+.hours div { display: flex; justify-content: space-between; padding: .5rem .75rem; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.hours .today { background: #fff; color: var(--ink); font-weight: 600; }
+footer { background: var(--ink); color: #e3d4de; padding-block: 1.75rem; font-size: .9688rem; }
+
+dialog { border: 0; border-radius: 20px; padding: 2rem; width: min(27rem, 100% - 2.5rem); color: var(--ink); }
+dialog::backdrop { background: rgb(46 21 38 / .6); }
+dialog h2 { font-size: 1.5rem; }
+dialog blockquote { margin: 1.25rem 0; background: #d9f5cf; padding: 1rem 1.125rem; border-radius: 14px 14px 14px 2px; }
+
+@media (max-width: 800px) {
+  #hair { width: 100%; height: 46%; }
+  .top { text-align: left; }
+  .brand { background: var(--bg); padding: .4rem .75rem; border-radius: 999px; }
+  .hero { min-height: 0; }
+  .intro { margin-top: min(44svh, 330px); padding-block: 1rem 3rem; }
+  .intro > div { width: 100%; }
+  .pricegrid, .visit .wrap { grid-template-columns: 1fr; }
+  .ticket { bottom: .75rem; top: auto; grid-template-columns: 1fr auto; align-items: center; gap: 1rem; padding: 1rem 1.125rem; border-radius: 4px 4px 22px 22px; }
+  .ticket .total { font-size: 1.75rem; }
+  .ticket p { font-size: .9375rem; line-height: 1.3; margin-top: .25rem; }
+  .ticket .btn { padding: .875rem 1.125rem; font-size: 1rem; max-width: 9.5rem; }
+  .looks ul { grid-template-columns: 1fr 1fr; align-items: start; }
+  .looks li:first-child { grid-column: 1 / -1; }
+  .looks li svg { height: 13rem; }
+  .looks li:first-child svg { height: auto; aspect-ratio: 300 / 340; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="hero" id="hero">
+  <canvas id="hair" aria-hidden="true"></canvas>
+  <header class="top wrap"><a class="brand" href="#hero">Kapsalon Lok</a></header>
+  <main class="intro wrap">
+    <div>
+      <h1>Zeg maar hoeveel eraf mag</h1>
+      <p>Knippen en kleuren voor dames, heren en kinderen. Je appt ons en komt langs wanneer het jou uitkomt.</p>
+      <a class="btn" href="#prijzen">Kies je behandeling</a>
+      <label class="length">Knip het haar, of kies hier de lengte
+        <input type="range" id="len" min="18" max="96" value="96">
+      </label>
+    </div>
+  </main>
+</div>
+
+<section class="prices" id="prijzen">
+  <form class="wrap pricegrid" id="form">
+    <header>
+      <h2>Behandelingen en prijzen</h2>
+      <p>Vink aan wat je wilt. Wij zetten het klaar in een appje.</p>
+    </header>
+    <div>
+      <!-- Per klant aanpassen: naam, minuten (data-min) en prijs (data-eur) -->
+      <div class="group"><h3>Knippen</h3>
+        <label class="row"><input type="checkbox" data-n="Knippen dames" data-min="45" data-eur="36"><span>Dames<br><small>45 minuten, met wassen</small></span><b>€ 36</b></label>
+        <label class="row"><input type="checkbox" data-n="Knippen heren" data-min="30" data-eur="27"><span>Heren<br><small>30 minuten</small></span><b>€ 27</b></label>
+        <label class="row"><input type="checkbox" data-n="Knippen kind" data-min="25" data-eur="20"><span>Kinderen tot 12 jaar<br><small>25 minuten</small></span><b>€ 20</b></label>
+      </div>
+      <div class="group"><h3>Kleur en stijl</h3>
+        <label class="row"><input type="checkbox" data-n="Uitgroei kleuren" data-min="75" data-eur="48"><span>Uitgroei kleuren<br><small>75 minuten</small></span><b>€ 48</b></label>
+        <label class="row"><input type="checkbox" data-n="Highlights" data-min="120" data-eur="85"><span>Highlights<br><small>2 uur</small></span><b>€ 85</b></label>
+        <label class="row"><input type="checkbox" data-n="Föhnen" data-min="30" data-eur="24"><span>Föhnen<br><small>30 minuten</small></span><b>€ 24</b></label>
+        <label class="row"><input type="checkbox" data-n="Baard trimmen" data-min="15" data-eur="15"><span>Baard trimmen<br><small>15 minuten</small></span><b>€ 15</b></label>
+      </div>
+    </div>
+    <aside class="ticket">
+      <div aria-live="polite">
+        <div class="total" id="total">€ 0</div>
+        <p id="summary">Nog niets gekozen</p>
+      </div>
+      <button class="btn">App voor een afspraak</button>
+    </aside>
+  </form>
+</section>
+
+<section class="looks">
+  <div class="wrap">
+    <h2>Lang, halflang of kort</h2>
+    <!-- Bij een echte klant komen hier foto's van eigen werk -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <pattern id="str" width="14" height="80" patternUnits="userSpaceOnUse"><path d="M3 0q5 20 0 40t0 40M10 0q5 20 0 40t0 40" fill="none" stroke="#2e1526" stroke-opacity=".28" stroke-width="1.6"/></pattern>
+    </defs></svg>
+    <ul>
+      <li><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tekening van lang haar, van achteren gezien">
+        <rect width="300" height="340" fill="#f2b632"/><path d="M20 340c5-65 55-85 105-92v-50h50v50c50 7 100 27 105 92z" fill="#2e1526"/>
+        <g id="l1"><path d="M150 45c-60 0-82 45-80 100 2 50-12 95-8 150l176 0c4-55-10-100-8-150 2-55-20-100-80-100z" fill="#a5481c"/></g>
+        <path d="M150 45c-60 0-82 45-80 100 2 50-12 95-8 150l176 0c4-55-10-100-8-150 2-55-20-100-80-100z" fill="url(#str)"/></svg><p>Lang, recht afgeknipt</p></li>
+      <li><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tekening van een halflange bob, van achteren gezien">
+        <rect width="300" height="340" fill="#a9c9ce"/><path d="M125 170h50v96h-50z" fill="#d99a78"/><path d="M20 340c5-65 55-85 105-92q25 14 50 0c50 7 100 27 105 92z" fill="#f6fafa"/>
+        <path d="M150 50c-62 0-84 45-84 95 0 30-6 48-8 72q92 22 184 0c-2-24-8-42-8-72 0-50-22-95-84-95z" fill="#4a2418"/>
+        <path d="M150 50c-62 0-84 45-84 95 0 30-6 48-8 72q92 22 184 0c-2-24-8-42-8-72 0-50-22-95-84-95z" fill="url(#str)"/></svg><p>Bob tot op de kaaklijn</p></li>
+      <li><svg viewBox="0 0 300 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Tekening van kort haar, van achteren gezien">
+        <rect width="300" height="340" fill="#64495a"/><path d="M118 160h64v106h-64z" fill="#c98763"/><path d="M20 340c5-65 55-85 98-92q32 14 64 0c43 7 93 27 98 92z" fill="#dce8ea"/>
+        <circle cx="78" cy="150" r="13" fill="#c98763"/><circle cx="222" cy="150" r="13" fill="#c98763"/>
+        <path d="M150 55c-55 0-72 38-70 80 2 38 16 62 34 70h72c18-8 32-32 34-70 2-42-15-80-70-80z" fill="#d8a24a"/>
+        <path d="M150 55c-55 0-72 38-70 80 2 38 16 62 34 70h72c18-8 32-32 34-70 2-42-15-80-70-80z" fill="url(#str)"/></svg><p>Kort, strak in de nek</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="visit">
+  <div class="wrap">
+    <div class="left">
+      <h2 id="status">Openingstijden</h2>
+      <p>Voorbeeldstraat 12<br>1234 AB Jouwstad</p>
+      <p>Fietsen zet je voor de deur. Betalen kan met pin of contant.</p>
+    </div>
+    <dl class="hours" id="hours"></dl>
+  </div>
+</section>
+
+<footer><div class="wrap">Dit is een voorbeeldsite. Kapsalon Lok, het adres en de prijzen zijn verzonnen.</div></footer>
+
+<dialog id="demo" aria-labelledby="dt">
+  <h2 id="dt">Hier opent WhatsApp</h2>
+  <blockquote id="msg"></blockquote>
+  <p style="margin-bottom:1.25rem">Op jouw site komt dit bericht direct bij je binnen. In de demo wordt niets verstuurd.</p>
+  <form method="dialog"><button class="btn">Sluiten</button></form>
+</dialog>
+
+<script>
+/* ---- Per klant aanpassen ---- */
+const WHATSAPP = "";            // bijv. "31612345678"; leeg = demo
+const HOURS = {                 // 0 = zondag
+  1: null, 2: ["09:00", "18:00"], 3: ["09:00", "18:00"], 4: ["09:00", "20:00"],
+  5: ["09:00", "18:00"], 6: ["09:00", "16:00"], 0: null
+};
+const CLOSED = ["12-25", "12-26", "01-01"]; // maand-dag
+/* ----------------------------- */
+const $ = id => document.getElementById(id);
+
+// Prijzen en bericht
+const boxes = [...document.querySelectorAll(".row input")];
+const picked = () => boxes.filter(b => b.checked);
+const sum = (l, k) => l.reduce((s, b) => s + Number(b.dataset[k]), 0);
+function duration(m) {
+  const h = Math.floor(m / 60), r = m % 60;
+  return [h && h + " uur", r && r + " minuten"].filter(Boolean).join(" en ");
+}
+function update() {
+  const l = picked();
+  $("total").textContent = "€ " + sum(l, "eur");
+  $("summary").textContent = l.length ? l.map(b => b.dataset.n).join(", ") + ". Duurt ongeveer " + duration(sum(l, "min")) + "." : "Nog niets gekozen";
+}
+$("form").addEventListener("change", update);
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const l = picked().map(b => b.dataset.n.toLowerCase());
+  const text = l.length ? "Hoi! Ik wil graag een afspraak voor: " + l.join(", ") + ". Wanneer kan ik terecht?" : "Hoi! Ik wil graag een afspraak maken. Wanneer kan ik terecht?";
+  if (WHATSAPP) return void window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+  $("msg").textContent = text;
+  $("demo").showModal();
+});
+update();
+
+// Openingstijden, altijd in Nederlandse tijd
+const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", weekday: "short", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(p => [p.type, p.value]));
+const today = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+const now = parts.hour + ":" + parts.minute;
+const holiday = CLOSED.includes(parts.month + "-" + parts.day);
+const names = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
+for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+  const row = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
+  const h = d === today && holiday ? null : HOURS[d];
+  dt.textContent = names[d];
+  dd.textContent = h ? h[0] + " tot " + h[1] : "Gesloten";
+  if (d === today) row.className = "today";
+  row.append(dt, dd); $("hours").append(row);
+}
+const t = holiday ? null : HOURS[today];
+$("status").textContent = !t || now >= t[1] ? "Nu gesloten" : now < t[0] ? "Vandaag open vanaf " + t[0] : "Nu open tot " + t[1];
+
+// Haar dat je zelf knipt
+const cv = $("hair"), ctx = cv.getContext("2d"), slider = $("len");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tones = ["#a5481c", "#8c3813", "#bd5d2a", "#74300f", "#c9713d"];
+let W, H, strands = [], falling = [], length = .96, target = .96, raf = 0;
+const rnd = i => { const x = Math.sin(i * 127.1) * 43758.5453; return x - Math.floor(x); };
+function size() {
+  const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+  strands = Array.from({ length: Math.round(W / 1.9) }, (_, i) => ({ x: (i + rnd(i)) * 1.9, c: tones[Math.floor(rnd(i + 900) * 5)], j: rnd(i + 300) * 10, w: 1.8 + rnd(i + 600) * 2.2 }));
+  falling = []; draw();
+}
+const wave = (s, y) => s.x + Math.sin(y / 85 + s.x / 95) * (y / H) * 24 + Math.sin(y / 31 + s.j) * 1.6;
+function line(s, a, b, dy, alpha) {
+  ctx.globalAlpha = alpha; ctx.strokeStyle = s.c; ctx.lineWidth = s.w; ctx.beginPath(); ctx.moveTo(wave(s, a), a + dy);
+  for (let y = a + 14; y < b; y += 14) ctx.lineTo(wave(s, y), y + dy);
+  ctx.lineTo(wave(s, b), b + dy); ctx.stroke();
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (const s of strands) line(s, 0, Math.max(10, length * H - s.j), 0, 1);
+  for (const f of falling) for (const s of strands) line(s, f.a, f.b - s.j, f.t * f.t * H * (.9 + s.j / 25), Math.max(0, 1 - f.t));
+  ctx.globalAlpha = 1;
+}
+let last = 0;
+function tick(ts) {
+  const dt = Math.min(.05, (ts - (last || ts)) / 1000); last = ts;
+  falling.forEach(f => f.t += dt * 1.1); falling = falling.filter(f => f.t < 1);
+  if (length < target) length = Math.min(target, length + dt * .9);
+  draw();
+  if (falling.length || length < target) raf = requestAnimationFrame(tick); else { raf = 0; last = 0; }
+}
+function setLength(v) {
+  v = Math.min(.96, Math.max(.18, v)); slider.value = Math.round(v * 100);
+  if (v < length && !calm) { if (falling.length < 4) falling.push({ a: v * H, b: length * H, t: 0 }); }
+  if (v < length || calm) length = v;
+  target = v;
+  if (calm) draw(); else if (!raf) raf = requestAnimationFrame(tick);
+}
+slider.addEventListener("input", () => setLength(slider.value / 100));
+cv.addEventListener("click", e => setLength((e.clientY - cv.getBoundingClientRect().top) / H));
+addEventListener("resize", size);
+size();
+if (calm) setLength(.7); else setTimeout(() => { if (target === .96) setLength(.7); }, 900);
+</script>
+</body>
+</html>
